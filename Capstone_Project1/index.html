@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--React Library-->
+    <script src="https://unpkg.com/react@15.5.4/dist/react.js"></script>
+    <!--React DOM Library-->
+    <script src="https://unpkg.com/react-dom@15.5.4/dist/react-dom.js"></script>
+    <!--Babel Library-->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/6.25.0/babel.min.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"
+    />
+    <title>Friendly</title>
+  </head>
+  <body>
+    <div id="app">React has not rendered yet</div>
+    <script type="text/babel">
+      //Friendly Complex Component
+      function Friendly() {
+        var friendlyStyle = {
+          height: 315,
+          width: 200,
+          padding: 0,
+          backgroundColor: "#FFF",
+          WebkitFilter: "drop-shadow(0px 0px 5px #555)",
+          filter: "drop-shadow(0px 0px 5px #555)",
+        };
+        return (
+          <div style={friendlyStyle}>
+            <Avatar />
+            <UserName />
+            <GetConnected />
+          </div>
+        );
+      }
+      //Avatar Component
+      function Avatar() {
+        var avatarStyle = {
+          marginLeft: 20,
+          marginTop: 20,
+          width: 150,
+          height: 150,
+          borderRadius: "50%",
+        };
+        return (
+          <img
+            src="https://media.istockphoto.com/id/1437816897/photo/business-woman-manager-or-human-resources-portrait-for-career-success-company-we-are-hiring.jpg?s=2048x2048&w=is&k=20&c=8QovDK9XochFpaIC-N3pn5EEaRSVuE1SKpQDVUxLSUk="
+            alt="profile pic"
+            style={avatarStyle}
+          />
+        );
+      }
+
+      //Username Component
+      function UserName() {
+        var nameStyle = {
+          fontSize: 24,
+          fontFamily: "Arial, Helvetica, sans-serif",
+          margin: 20,
+        };
+        return <h1 style={nameStyle}>Muriel Pinto</h1>;
+      }
+      //GetConnected Complex Component
+      function GetConnected() {
+        return (
+          <div>
+            <Like />
+            <Share />
+            <Add />
+          </div>
+        );
+      }
+      var iconStyle = {
+        margin: 20,
+      };
+      //Like Component
+      function Like() {
+        return (
+          <i
+            className="fa fa-thumbs-o-up"
+            aria-hidden="true"
+            style={iconStyle}
+          ></i>
+        );
+      }
+      //Share Component
+      function Share() {
+        return (
+          <i className="fa fa-share" aria-hidden="true" style={iconStyle}></i>
+        );
+      }
+      //Add Component
+      function Add() {
+        return (
+          <i className="fa fa-users" aria-hidden="true" style={iconStyle}></i>
+        );
+      }
+      ReactDOM.render(<Friendly />, document.getElementById("app"));
+    </script>
+  </body>
+</html>
